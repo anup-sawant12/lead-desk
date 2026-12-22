@@ -228,10 +228,10 @@ I added a test that sends two requests simultaneously with the same submission I
 | Slow loading of leads list | Fail | Pass |
 | Cross-team lead access | Fail | Pass |
 | Missing notes after migration | Fail | Pass |
-| Duplicate submissions | Fail | Pending verification |
+| Duplicate submissions | Fail | Pass |
 
 ## Running Tests
 
 Run the following command from the project root.
 
-    npm test
+     node --test test/leads.test.js
