@@ -71,11 +71,21 @@ export function createApp({ db, mailer = createMailer(db), clock = () => new Dat
       .prepare(`SELECT * FROM leads WHERE ${scope.where} ORDER BY created_at DESC`)
       .all(...scope.params);
 
-    const rows = leads.map((lead) => {
-      const owner = lead.owner_id ? db.prepare('SELECT name FROM users WHERE id = ?').get(lead.owner_id) : null;
-      const { count } = db.prepare('SELECT COUNT(*) AS count FROM notes WHERE lead_id = ?').get(lead.id);
-      return { ...lead, owner_name: owner?.name ?? null, notes_count: count };
-    });
+    const rows =db.prepare(`
+    SELECT 
+      l.*,
+      u.name AS owner_name,
+      COUNT(n.id) AS notes_count
+    FROM (
+      SELECT * FROM leads WHERE ${scope.where}
+    ) AS l
+    LEFT JOIN users u ON l.owner_id = u.id
+    LEFT JOIN notes n ON l.id = n.lead_id
+    GROUP BY l.id
+    ORDER BY l.created_at DESC
+  `).all(...scope.params);
+
+ 
 
     res.json(rows);
   });
