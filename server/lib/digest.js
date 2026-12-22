@@ -5,8 +5,9 @@ const SALES_HEAD = 'sales-head@leaddesk.example';
 export function digestWindow(now = new Date()) {
   const ymd = new Date(now.getTime() - 24 * 60 * 60 * 1000 + IST_OFFSET_MS).toISOString().slice(0, 10);
   // The server runs in the Mumbai region, so local midnight is IST midnight.
-  const start = new Date(`${ymd}T00:00:00`);
-  const end = new Date(`${ymd}T23:59:59.999+05:30`);
+
+const start = new Date(`${ymd}T00:00:00+05:30`);// now it will not loose that 5 hr 30 mins of Data in Summary
+const end = new Date(`${ymd}T23:59:59.999+05:30`);
   return { ymd, start, end };
 }
 
